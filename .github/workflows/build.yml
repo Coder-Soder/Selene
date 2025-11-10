@@ -44,7 +44,8 @@ jobs:
     steps:
       - name: Clone repository
         run: |
-          git clone https://${{ secrets.PULL_TOKEN }}@${{ secrets.REPO_URL }}.git .
+          # git clone https://${{ secrets.PULL_TOKEN }}@${{ secrets.REPO_URL }}.git .
+          git clone ${{ github.server_url }}/${{ github.repository }}.git
         shell: bash
       
       - name: Get version from pubspec.yaml
